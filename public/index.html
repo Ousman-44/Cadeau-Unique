@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfcfa">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Cadeau Mystère</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><span class="logo">🎁</span><span>Cadeau Mystère</span></header>
+  <main>
+    <h1>Un cadeau en tête ?</h1>
+    <p class="intro">Évite les doublons, garde la surprise.</p>
+    <section class="panel">
+      <form id="form">
+        <label for="recipient">À qui souhaites-tu offrir un cadeau ?</label>
+        <select id="recipient" required disabled>
+          <option value="">Chargement des destinataires…</option>
+        </select>
+        <label for="gift">Quel cadeau as-tu en tête ?</label>
+        <input id="gift" placeholder="Ex. : un casque audio sans fil" maxlength="200" minlength="2" required autocomplete="off">
+        <div class="actions">
+          <button type="submit" class="secondary" id="check" value="check" disabled><span>Tester une idée</span><small>Vérifier sans enregistrer</small></button>
+          <button type="submit" class="primary" id="add" value="add" disabled><span>Ajouter un cadeau</span><small>Enregistrer pour éviter un doublon</small></button>
+        </div>
+      </form>
+      <section id="result" class="result" role="status" aria-live="polite" hidden></section>
+      <p class="note"><span aria-hidden="true">🔒</span> Aucune liste de cadeaux n'est accessible. Les descriptions sont analysées par Gemini, sans envoyer le nom du destinataire.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: cadeau-mystere-gemini
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cadeau-mystere-gemini-db
+          property: connectionString
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: FAMILY_NAMES
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.1-flash-lite
+      - key: DAILY_AI_LIMIT
+        value: "100"
+databases:
+  - name: cadeau-mystere-gemini-db
+    plan: free
+    region: frankfurt
+    ipAllowList: []

@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;font:17px/1.5 system-ui,-apple-system,sans-serif;color:#202924;background:#fcfcfa}
+body{margin:0;min-height:100vh}
+header{border-bottom:1px solid #e6e9e5;background:#fff;display:flex;align-items:center;gap:12px;padding:20px max(22px,calc((100vw - 600px)/2));font-size:20px;font-weight:750;letter-spacing:-.4px}
+.logo{font-size:25px;line-height:1}
+main{max-width:640px;margin:auto;padding:45px 20px}
+h1{font-size:clamp(34px,7vw,46px);line-height:1.08;letter-spacing:-1.6px;margin:0 0 12px;font-weight:800}
+.intro{color:#59645b;margin:0 0 25px}
+.panel{padding:27px;background:#fff;border:1px solid #dfe4dc;border-radius:20px;box-shadow:0 9px 24px #19352d08}
+label{display:block;font-weight:700;margin:0 0 8px}
+input,select{width:100%;font:inherit;padding:15px;border:1.5px solid #b9c9bf;border-radius:11px;background:#fff;color:#202924;margin-bottom:22px;min-height:55px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #8bc8a7;outline-offset:3px}
+button{cursor:pointer;min-height:62px;padding:14px 16px;border:1.5px solid transparent;border-radius:12px;font:inherit;font-weight:740;width:100%;text-align:left}
+button:disabled,select:disabled{opacity:.55;cursor:wait}
+button span,button small{display:block}button span{font-size:18px}button small{font-size:14px;font-weight:450;margin-top:3px}
+.primary{background:#225840;color:#fff}.primary:hover{background:#18432f}
+.secondary{background:#fff;color:#225840;border-color:#225840}.secondary:hover{background:#eef4ef}
+.actions{display:grid;grid-template-columns:1fr;gap:10px}
+.note{display:flex;gap:10px;color:#59645b;font-size:14px;margin:22px 0 0}
+.result{margin-top:20px;border-radius:12px;padding:18px;background:#e8f4e8;border:1px solid #c5dfca}
+.result.warn{background:#fff4db;border-color:#e9cf95}.result.bad{background:#fcece8;border-color:#f0c7bb}.result.pending{background:#f4f5f2;border-color:#e0e4dd}
+.result h2{font-size:21px;line-height:1.2;margin:0 0 8px}.result p{margin:0}.result button{margin-top:14px;text-align:center;min-height:48px}
+[hidden]{display:none!important}
+@media(min-width:640px){.actions{grid-template-columns:1fr 1fr}.actions button{height:92px}}
+@media(max-width:420px){main{padding-top:30px}.panel{padding:20px}header{padding:17px 18px}}
