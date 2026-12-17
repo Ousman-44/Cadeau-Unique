@@ -30,6 +30,11 @@ function input(value,allowed){
   if(gift.length<2||gift.length>200||!/[\p{L}\p{N}]/u.test(gift))return null;
   return {recipient:value.recipient,gift,confirmSimilar:value.confirmSimilar===true};
 }
+// Autoriser seulement les champs prévus ; ne jamais renvoyer un tableau de cadeaux.
+function publicResult(result){
+  if(result.status==='similar'&&typeof result.matchedGift==='string')return {status:'similar',matchedGift:result.matchedGift};
+  return {status:result.status};
+}
 export function createServer({store,classify,recipients,dailyLimit=100}){
   const allowed=new Set(recipients.map(r=>r.id));
   let active=0;
@@ -50,12 +55,12 @@ export function createServer({store,classify,recipients,dailyLimit=100}){
       try{
         if(!await store.reserveQuota(dailyLimit))return send(res,429,{error:'La limite quotidienne de vérifications est atteinte. Réessaie demain.'});
         if(path==='/api/check'){
-          const status=await classify(data.gift,await store.read(data.recipient));
-          return send(res,200,{status}); // aucune écriture de cadeau dans cette route
+          const result=await classify(data.gift,await store.read(data.recipient));
+          return send(res,200,publicResult(result)); // aucune écriture de cadeau dans cette route
         }
-        const status=await store.add(data,classify);
-        if(status==='capacity')return send(res,409,{error:'La limite de cadeaux pour cette personne est atteinte.'});
-        return send(res,status==='saved'?201:200,{status});
+        const result=await store.add(data,classify);
+        if(result.status==='capacity')return send(res,409,{error:'La limite de cadeaux pour cette personne est atteinte.'});
+        return send(res,result.status==='saved'?201:200,publicResult(result));
       }finally{active--}
     }catch(error){
       if(error instanceof AIError){

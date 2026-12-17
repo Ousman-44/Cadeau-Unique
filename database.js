@@ -31,13 +31,13 @@ export async function pgStore(url){
         // Les inscriptions d'un même destinataire sont sérialisées. L'IA lit la liste à jour.
         await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[recipient]);
         const existing=await queryGifts(client,recipient);
-        let status=await classify(gift,existing);
-        if(status==='available'||(status==='similar'&&confirmSimilar)){
-          if(existing.length>=100){await client.query('ROLLBACK');return 'capacity'}
+        let result=await classify(gift,existing);
+        if(result.status==='available'||(result.status==='similar'&&confirmSimilar)){
+          if(existing.length>=100){await client.query('ROLLBACK');return {status:'capacity'}}
           await client.query('INSERT INTO gifts(recipient,gift) VALUES ($1,$2)',[recipient,gift]);
-          status='saved';
+          result={status:'saved'};
         }
-        await client.query('COMMIT');return status;
+        await client.query('COMMIT');return result;
       }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
     },
     close:()=>pool.end()

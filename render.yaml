@@ -24,4 +24,6 @@ databases:
   - name: cadeau-mystere-gemini-db
     plan: free
     region: frankfurt
-    ipAllowList: []
+    ipAllowList:
+    - source: 172.20.10.4/32
+    description: Mon ordinateur

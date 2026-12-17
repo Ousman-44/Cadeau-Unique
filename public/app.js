@@ -11,6 +11,14 @@ function show(title,message,cls=''){
 function actionButton(label,fn,style='primary'){
   const b=document.createElement('button');b.type='button';b.className=style;b.textContent=label;b.onclick=fn;result.append(b);
 }
+function showMatchedGift(matchedGift){
+  if(typeof matchedGift!=='string'||!matchedGift.trim())return;
+  const wrapper=document.createElement('div'), label=document.createElement('p'), value=document.createElement('p');
+  wrapper.className='matched-gift';
+  label.className='matched-label';label.textContent='Cadeau déjà renseigné :';
+  value.className='matched-value';value.textContent=matchedGift;
+  wrapper.append(label,value);result.append(wrapper);
+}
 async function loadRecipients(){
   loaded=false;setBusy(true);
   try{
@@ -39,10 +47,12 @@ async function submit(action,confirmSimilar=false){
         show('Cette idée est déjà prévue','Un cadeau très similaire est déjà comptabilisé. Aucun nouveau cadeau enregistré.','bad');break;
       case 'similar':
         if(action==='check'){
-          show('Une idée proche existe','Gemini a détecté une ressemblance. Ce test n’a rien enregistré.','warn');
+          show('Attention, une idée similaire existe !','Ce test n’a rien enregistré.','warn');
+          showMatchedGift(answer.matchedGift);
           actionButton('Vérifier pour ajouter',()=>submit('add'),'secondary');
         }else{
-          show('Une idée proche existe','Si tu es certain que ton cadeau est différent, confirme l’ajout.','warn');
+          show('Attention, une idée similaire existe !','Si tu es certain que ton cadeau est différent, confirme l’ajout.','warn');
+          showMatchedGift(answer.matchedGift);
           actionButton('Ajouter quand même',()=>submit('add',true));
         }
         break;
