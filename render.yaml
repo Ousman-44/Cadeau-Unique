@@ -26,3 +26,4 @@ databases:
     region: frankfurt
     ipAllowList:
     - source: 172.20.10.4/32
+    -source: 176.188.182.115/32
