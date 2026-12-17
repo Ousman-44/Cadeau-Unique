@@ -26,4 +26,3 @@ databases:
     region: frankfurt
     ipAllowList:
     - source: 172.20.10.4/32
-    description: Mon ordinateur
